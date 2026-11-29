@@ -47,7 +47,7 @@ export function Navbar() {
           }}
           className="text-xl font-bold tracking-tighter text-neutral-900 dark:text-white group"
         >
-          ts<span className="text-neutral-400 dark:text-neutral-600">usheel</span><span className="text-red-500">.</span>
+          tsusheel<span className="text-red-500">.</span>
         </a>
 
         {/* Desktop Nav */}
