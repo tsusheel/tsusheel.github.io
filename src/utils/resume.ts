@@ -1,6 +1,9 @@
 import { CDN_URL } from "../data/portfolio";
 
 export const RESUME_URL = `${CDN_URL}/resume/latest.pdf`;
+const RESUME_FETCH_URL = import.meta.env.DEV
+  ? "/cdn-proxy/resume/latest.pdf"
+  : RESUME_URL;
 
 export function getResumeFileName(): string {
   const currentDate = new Date();
@@ -15,7 +18,7 @@ export function getResumeFileName(): string {
 
 export async function downloadResume(): Promise<void> {
   try {
-    const response = await fetch(`${RESUME_URL}?v=${Date.now()}`);
+    const response = await fetch(`${RESUME_FETCH_URL}?v=${Date.now()}`);
     if (!response.ok) throw new Error("Network response was not ok");
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
@@ -25,7 +28,7 @@ export async function downloadResume(): Promise<void> {
     document.body.appendChild(link);
     link.click();
     link.remove();
-    window.URL.revokeObjectURL(url);
+    window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
   } catch (error) {
     console.error("Failed to download resume:", error);
     // Fallback: open in new tab if CORS or network fails

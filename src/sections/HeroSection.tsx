@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { FileText } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 import { usePortfolioData } from "../utils/usePortfolioData";
 import { Skeleton } from "../components/Skeleton";
@@ -49,30 +49,37 @@ export function HeroSection() {
 
         {isLoading ? (
           <motion.div variants={itemVariants} className="mb-8 w-full max-w-xl space-y-2.5 flex flex-col items-center lg:items-start">
-            <Skeleton className="h-6 md:h-7 w-11/12" />
-            <Skeleton className="h-6 md:h-7 w-3/4" />
+            <Skeleton className="h-5 md:h-6 w-11/12" />
+            <Skeleton className="h-5 md:h-6 w-3/4" />
           </motion.div>
         ) : (
           <motion.p
             variants={itemVariants}
-            className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 mb-8 max-w-xl text-balance"
+            className="text-lg md:text-xl text-neutral-600 dark:text-neutral-400 mb-8 max-w-xl text-balance"
           >
             {data.heroRole}
           </motion.p>
         )}
 
-        <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-4">
+        <motion.div variants={itemVariants} className="flex flex-col items-center gap-3">
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-3.5 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 text-white dark:text-neutral-900 rounded-full font-medium transition-all flex items-center gap-2 active:scale-95 shadow-md shadow-neutral-900/20 dark:shadow-none"
+          >
+            <FileText className="w-4 h-4" /> View Resume
+          </a>
+
           <a
             href={RESUME_URL}
             onClick={(e) => {
               e.preventDefault();
               downloadResume();
             }}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-3.5 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 text-white dark:text-neutral-900 rounded-full font-medium transition-all flex items-center gap-2 active:scale-95 shadow-md shadow-neutral-900/20 dark:shadow-none"
+            className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors px-2"
           >
-            Download Resume <Download className="w-4 h-4" />
+            Download
           </a>
         </motion.div>
       </motion.div>

@@ -146,24 +146,24 @@ export function MouseTrail() {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      const passAlpha = (isDark ? 0.044 : 0.032) * fadeOut;
+      const passAlpha = (isDark ? 0.022 : 0.018) * fadeOut;
 
       for (let p = 0; p < PASSES; p++) {
         const startIdx = Math.floor((p / PASSES) * (points.length - 1));
         if (points.length - 1 - startIdx < 1) continue;
 
         const t = (p + 1) / PASSES;
-        ctx.lineWidth = 1.0 + 1.25 * t;
+        ctx.lineWidth = 0.75 + 0.9 * t;
         ctx.strokeStyle = isDark
-          ? `rgba(45, 212, 191, ${passAlpha.toFixed(4)})`
-          : `rgba(13, 148, 136, ${passAlpha.toFixed(4)})`;
+          ? `rgba(94, 234, 212, ${passAlpha.toFixed(4)})`
+          : `rgba(45, 212, 191, ${passAlpha.toFixed(4)})`;
 
         // Apply subtle glow only on the base pass so blur never beads up
         if (p === 0) {
-          ctx.shadowBlur = 12;
+          ctx.shadowBlur = 10;
           ctx.shadowColor = isDark
-            ? `rgba(45, 212, 191, ${(0.24 * fadeOut).toFixed(4)})`
-            : `rgba(20, 184, 166, ${(0.16 * fadeOut).toFixed(4)})`;
+            ? `rgba(94, 234, 212, ${(0.12 * fadeOut).toFixed(4)})`
+            : `rgba(45, 212, 191, ${(0.09 * fadeOut).toFixed(4)})`;
         } else {
           ctx.shadowBlur = 0;
         }
