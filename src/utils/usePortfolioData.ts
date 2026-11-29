@@ -2,7 +2,9 @@ import { createContext, useContext } from "react";
 import { CDN_URL, portfolioData } from "../data/portfolio";
 import type { DynamicPortfolioData } from "../types/portfolio";
 
-export const PORTFOLIO_JSON_URL = `${CDN_URL}/data/portfolio.json`;
+export const PORTFOLIO_JSON_URL = import.meta.env.DEV
+  ? "/cdn-proxy/data/portfolio.json"
+  : `${CDN_URL}/data/portfolio.json`;
 
 export const FALLBACK_DATA: DynamicPortfolioData = {
   heroRole: portfolioData.hero.role,
