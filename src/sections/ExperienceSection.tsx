@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
 import { Section } from "../components/Section";
-import { portfolioData } from "../data/portfolio";
+import { usePortfolioData } from "../utils/usePortfolioData";
+import { Skeleton } from "../components/Skeleton";
 import { useIsMobile } from "../utils/useIsMobile";
 
 export function ExperienceSection() {
   const isMobile = useIsMobile();
+  const { data, isLoading } = usePortfolioData();
+
   return (
     <Section
       id="experience"
@@ -13,7 +16,33 @@ export function ExperienceSection() {
     >
       <div className="max-w-4xl mx-auto border-t border-neutral-200 dark:border-neutral-800">
         <div className="flex flex-col">
-          {portfolioData.experience.map((exp, index) => (
+          {isLoading
+            ? Array.from({ length: 3 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="py-4 flex flex-col md:flex-row gap-1 md:gap-4 border-b border-neutral-100 dark:border-neutral-800"
+                >
+                  <div className="md:w-1/4 shrink-0 pt-0.5 mb-2 md:mb-0 space-y-2">
+                    <Skeleton className="h-3.5 w-28" />
+                    <Skeleton className="h-3 w-36" />
+                  </div>
+                  <div className="md:w-3/4">
+                    <Skeleton className="h-5 w-48 mb-1.5" />
+                    <Skeleton className="h-3.5 w-32 mb-3" />
+                    <div className="space-y-1.5 mb-3">
+                      <Skeleton className="h-3.5 w-full" />
+                      <Skeleton className="h-3.5 w-11/12" />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <Skeleton className="h-5 w-14" />
+                      <Skeleton className="h-5 w-12" />
+                      <Skeleton className="h-5 w-16" />
+                      <Skeleton className="h-5 w-14" />
+                    </div>
+                  </div>
+                </div>
+              ))
+            : data.experience.map((exp, index) => (
             <motion.div
               key={index}
               initial={isMobile ? false : { opacity: 0, y: 10 }}

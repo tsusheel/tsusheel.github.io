@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
+import { usePortfolioData } from "../utils/usePortfolioData";
+import { Skeleton } from "../components/Skeleton";
 import { downloadResume, RESUME_URL } from "../utils/resume";
 
 export function HeroSection() {
+  const { data, isLoading } = usePortfolioData();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -44,12 +47,19 @@ export function HeroSection() {
           Hi, I'm <span className="md:whitespace-nowrap">{portfolioData.hero.name}</span>
         </motion.h1>
 
-        <motion.p
-          variants={itemVariants}
-          className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 mb-8 max-w-xl text-balance"
-        >
-          {portfolioData.hero.role}
-        </motion.p>
+        {isLoading ? (
+          <motion.div variants={itemVariants} className="mb-8 w-full max-w-xl space-y-2.5 flex flex-col items-center lg:items-start">
+            <Skeleton className="h-6 md:h-7 w-11/12" />
+            <Skeleton className="h-6 md:h-7 w-3/4" />
+          </motion.div>
+        ) : (
+          <motion.p
+            variants={itemVariants}
+            className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 mb-8 max-w-xl text-balance"
+          >
+            {data.heroRole}
+          </motion.p>
+        )}
 
         <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-4">
           <a

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Section } from "../components/Section";
-import { portfolioData } from "../data/portfolio";
+import { usePortfolioData } from "../utils/usePortfolioData";
+import { Skeleton } from "../components/Skeleton";
 import { ExternalLink, Package, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
 import { useIsMobile } from "../utils/useIsMobile";
@@ -9,9 +10,10 @@ import { useIsMobile } from "../utils/useIsMobile";
 export function ProjectsSection() {
   const [showAll, setShowAll] = useState(false);
   const isMobile = useIsMobile();
+  const { data, isLoading } = usePortfolioData();
   const initialLimit = 3;
-  const hasMore = portfolioData.projects.length > initialLimit;
-  const visibleProjects = showAll ? portfolioData.projects : portfolioData.projects.slice(0, initialLimit);
+  const hasMore = data.projects.length > initialLimit;
+  const visibleProjects = showAll ? data.projects : data.projects.slice(0, initialLimit);
 
   return (
     <Section
@@ -21,7 +23,32 @@ export function ProjectsSection() {
       className="bg-neutral-50/30 dark:bg-transparent"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        {visibleProjects.map((project, index) => (
+        {isLoading
+          ? Array.from({ length: initialLimit }).map((_, index) => (
+              <div
+                key={index}
+                className="flex flex-col h-full bg-white dark:bg-[#111111] border border-neutral-100 dark:border-neutral-800/80 rounded-3xl overflow-hidden shadow-sm dark:shadow-none"
+              >
+                <Skeleton className="aspect-[16/10] w-full rounded-none" />
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    <Skeleton className="h-5 w-14 rounded-full" />
+                    <Skeleton className="h-5 w-16 rounded-full" />
+                    <Skeleton className="h-5 w-12 rounded-full" />
+                  </div>
+                  <Skeleton className="h-6 w-3/4 mb-2" />
+                  <div className="space-y-2 mb-6 flex-grow">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-5/6" />
+                  </div>
+                  <div className="flex gap-2 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 mt-auto">
+                    <Skeleton className="h-7 w-16 rounded-xl" />
+                    <Skeleton className="h-7 w-16 rounded-xl" />
+                  </div>
+                </div>
+              </div>
+            ))
+          : visibleProjects.map((project, index) => (
           <motion.div
             key={project.title}
             initial={isMobile ? false : { opacity: 0, y: 20 }}
@@ -127,7 +154,7 @@ export function ProjectsSection() {
         ))}
       </div>
 
-      {hasMore && (
+      {!isLoading && hasMore && (
         <div className="flex justify-center mt-12">
           <button
             onClick={() => setShowAll(!showAll)}
