@@ -15,7 +15,7 @@ export function Section({ id, className, children, title, subtitle }: SectionPro
   const isMobile = useIsMobile();
 
   return (
-    <section id={id} className={cn("py-12 md:py-20 scroll-mt-16", className)}>
+    <section id={id} className={cn("relative z-10 py-12 md:py-20 scroll-mt-16", className)}>
       <div className="max-w-6xl mx-auto px-6">
         {(title || subtitle) && (
           <motion.div

@@ -5,6 +5,7 @@ import { AboutSection } from "./sections/AboutSection";
 import { ExperienceSection } from "./sections/ExperienceSection";
 import { ProjectsSection } from "./sections/ProjectsSection";
 import { AnimatedBackground } from "./components/AnimatedBackground";
+import { MouseTrail } from "./components/MouseTrail";
 import { ThemeProvider } from "./context/ThemeContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
 
@@ -18,6 +19,7 @@ function App() {
             {/* Split Layout for Hero and About */}
             <div className="relative pt-20 lg:pt-0">
               <AnimatedBackground />
+              <MouseTrail />
               <div className="absolute inset-0 bg-grid-pattern dark:opacity-20 [mask-image:linear-gradient(to_bottom,white,transparent_80%)] pointer-events-none" />
 
               <div className="relative z-10 lg:grid lg:grid-cols-2 lg:min-h-screen">

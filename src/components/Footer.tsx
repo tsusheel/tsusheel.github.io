@@ -35,7 +35,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-neutral-200 dark:border-neutral-900 bg-white dark:bg-[#0A0A0A] py-12 text-center text-neutral-600 dark:text-neutral-400">
+    <footer className="relative z-10 border-t border-neutral-200 dark:border-neutral-900 bg-white dark:bg-[#0A0A0A] py-12 text-center text-neutral-600 dark:text-neutral-400">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-xs text-neutral-500 dark:text-neutral-400 mb-6 flex flex-col gap-1 items-center">
           <span>Say hello at</span>
