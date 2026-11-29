@@ -31,15 +31,15 @@ export function ProjectsSection() {
               >
                 <Skeleton className="aspect-[16/10] w-full rounded-none" />
                 <div className="p-6 flex flex-col flex-grow">
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    <Skeleton className="h-5 w-14 rounded-full" />
-                    <Skeleton className="h-5 w-16 rounded-full" />
-                    <Skeleton className="h-5 w-12 rounded-full" />
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    <Skeleton className="h-4 w-12 rounded" />
+                    <Skeleton className="h-4 w-14 rounded" />
+                    <Skeleton className="h-4 w-10 rounded" />
                   </div>
-                  <Skeleton className="h-6 w-3/4 mb-2" />
-                  <div className="space-y-2 mb-6 flex-grow">
-                    <Skeleton className="h-4 w-full" />
-                    <Skeleton className="h-4 w-5/6" />
+                  <Skeleton className="h-5 w-3/4 mb-1.5" />
+                  <div className="space-y-1.5 mb-4 flex-grow">
+                    <Skeleton className="h-3.5 w-full" />
+                    <Skeleton className="h-3.5 w-5/6" />
                   </div>
                   <div className="flex gap-2 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 mt-auto">
                     <Skeleton className="h-7 w-16 rounded-xl" />
@@ -74,11 +74,11 @@ export function ProjectsSection() {
             {/* Content container */}
             <div className="p-6 flex flex-col flex-grow">
               {/* Tech Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-4">
+              <div className="flex flex-wrap gap-1.5 mb-3">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-teal-50/50 dark:bg-teal-950/10 text-teal-700 dark:text-teal-300 border border-teal-100/50 dark:border-teal-900/30 hover:bg-teal-100/50 dark:hover:bg-teal-950/20 transition-colors"
+                    className="px-1.5 py-0.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-[10px] font-medium rounded"
                   >
                     {tech}
                   </span>
@@ -86,12 +86,12 @@ export function ProjectsSection() {
               </div>
 
               {/* Title */}
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2 transition-colors duration-300">
+              <h3 className="text-base font-bold text-neutral-900 dark:text-white mb-1.5 transition-colors duration-300">
                 {project.title}
               </h3>
 
               {/* Description */}
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-6 leading-relaxed flex-grow">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mb-4 leading-relaxed flex-grow">
                 {project.description}
               </p>
 
