@@ -3,7 +3,7 @@ import { FileText } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 import { usePortfolioData } from "../utils/usePortfolioData";
 import { Skeleton } from "../components/Skeleton";
-import { downloadResume, RESUME_URL } from "../utils/resume";
+import { downloadResume, openResume, RESUME_URL } from "../utils/resume";
 
 export function HeroSection() {
   const { data, isLoading } = usePortfolioData();
@@ -64,6 +64,10 @@ export function HeroSection() {
         <motion.div variants={itemVariants} className="flex flex-col items-center gap-3">
           <a
             href={RESUME_URL}
+            onClick={(e) => {
+              e.preventDefault();
+              openResume();
+            }}
             target="_blank"
             rel="noopener noreferrer"
             className="px-8 py-3.5 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 text-white dark:text-neutral-900 rounded-full font-medium transition-all flex items-center gap-2 active:scale-95 shadow-md shadow-neutral-900/20 dark:shadow-none"

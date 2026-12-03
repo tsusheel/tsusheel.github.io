@@ -1,9 +1,19 @@
 import { CDN_URL } from "../data/portfolio";
 
-export const RESUME_URL = `${CDN_URL}/resume/latest.pdf`;
+const BASE_RESUME_URL = `${CDN_URL}/resume/latest.pdf`;
 const RESUME_FETCH_URL = import.meta.env.DEV
   ? "/cdn-proxy/resume/latest.pdf"
-  : RESUME_URL;
+  : BASE_RESUME_URL;
+
+export function getResumeUrl(): string {
+  return `${BASE_RESUME_URL}?_=${Date.now()}`;
+}
+
+export const RESUME_URL = getResumeUrl();
+
+export function openResume(): void {
+  window.open(getResumeUrl(), "_blank", "noopener,noreferrer");
+}
 
 export function getResumeFileName(): string {
   const currentDate = new Date();
@@ -18,7 +28,7 @@ export function getResumeFileName(): string {
 
 export async function downloadResume(): Promise<void> {
   try {
-    const response = await fetch(`${RESUME_FETCH_URL}?v=${Date.now()}`);
+    const response = await fetch(`${RESUME_FETCH_URL}?_=${Date.now()}`);
     if (!response.ok) throw new Error("Network response was not ok");
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
@@ -32,6 +42,6 @@ export async function downloadResume(): Promise<void> {
   } catch (error) {
     console.error("Failed to download resume:", error);
     // Fallback: open in new tab if CORS or network fails
-    window.open(RESUME_URL, "_blank", "noopener,noreferrer");
+    openResume();
   }
 }
